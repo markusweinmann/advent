@@ -1,0 +1,305 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Nordlicht Test</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nordlicht Test"><meta name="theme-color" content="#0a1530"><link rel="apple-touch-icon" href="nordlicht-icon.png"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: Winternacht mit Nordlicht und Schneefall, 24 Geschenk-Türchen, verschneite Tannenlandschaft als Abschluss.
+   Bewusst eine einzige dunkle Bildwelt (Nachthimmel), Dialog als helles Schneepapier. */
+:root{
+  --night:#0a1530; --night-2:#132650; --frost:#cfe0f2; --frost-dim:#93abc8;
+  --snow:#f5f9fd; --paper:#f7fafd; --paper-ink:#18243a; --paper-muted:#56627a;
+  --gold:#f2c14e; --red:#c3313c; --pine:#1d6b52; --blue:#2b4f9e; --plum:#7a3079; --silver:#e6edf5;
+  --aurora-a:#3ee0b5; --aurora-b:#46c3e6; --aurora-c:#8f7bf7;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html.lock,html.lock body{overflow:hidden}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--frost);font:400 17px/1.5 var(--body);min-height:100%}
+
+/* ---------- Himmel ---------- */
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;
+  background:
+    radial-gradient(1.4px 1.4px at 8% 14%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 21% 32%,#fff 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 34% 9%,#fff 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 47% 26%,#fff 50%,transparent 52%),
+    radial-gradient(1.5px 1.5px at 61% 12%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 73% 30%,#fff 50%,transparent 52%),
+    radial-gradient(1.7px 1.7px at 86% 8%,#fff 50%,transparent 52%),
+    radial-gradient(1.1px 1.1px at 93% 38%,#fff 50%,transparent 52%),
+    radial-gradient(1.3px 1.3px at 15% 52%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 55% 48%,#fff 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 80% 58%,#fff 50%,transparent 52%),
+    radial-gradient(120% 70% at 50% -10%,var(--night-2) 0%,transparent 65%),
+    var(--night)}
+.sky::before,.sky::after{content:"";position:absolute;left:-25%;right:-25%;border-radius:50%;filter:blur(46px)}
+.sky::before{top:-8%;height:52%;opacity:.62;transform:skewY(-7deg);
+  background:linear-gradient(100deg,transparent 8%,var(--aurora-a) 30%,var(--aurora-b) 46%,var(--aurora-c) 64%,transparent 88%);
+  animation:drift 19s ease-in-out infinite alternate}
+.sky::after{top:10%;height:34%;opacity:.38;transform:skewY(5deg);
+  background:linear-gradient(80deg,transparent 15%,var(--aurora-c) 38%,var(--aurora-a) 60%,transparent 85%);
+  animation:drift 26s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{translate:-6% 0}to{translate:6% 2%}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ---------- Seite ---------- */
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:30px 8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{margin:0 0 6px;font:700 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(58px,16vw,104px);line-height:.95;margin:0;letter-spacing:-.02em;text-wrap:balance;
+  background:linear-gradient(95deg,var(--aurora-a) 0%,var(--aurora-b) 45%,var(--aurora-c) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px color-mix(in srgb,var(--aurora-a) 35%,transparent))}
+.sub{margin:14px 0 0;color:var(--frost);max-width:46ch}
+.status{display:inline-block;margin:20px 0 26px;padding:8px 16px;border-radius:999px;font-weight:700;color:var(--night);background:var(--gold)}
+.banner{border:2px dashed var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 20px;font-size:15px;color:var(--snow)}
+
+/* ---------- Türchen als Geschenke ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px;padding:10px 4px 4px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 16px}}
+.door{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:0;max-width:100%;aspect-ratio:1/1;border-radius:12px;color:var(--dc);-webkit-tap-highlight-color:transparent;
+  --rb:var(--gold);
+  background:
+    linear-gradient(90deg,transparent 44%,var(--rb) 44% 56%,transparent 56%),
+    linear-gradient(0deg,transparent 44%,var(--rb) 44% 56%,transparent 56%),
+    radial-gradient(circle at 30% 30%,rgba(255,255,255,.13) 1.6px,transparent 2.2px) 0 0/13px 13px,
+    linear-gradient(155deg,color-mix(in srgb,var(--dc),#fff 14%),var(--dc) 55%,color-mix(in srgb,var(--dc),#000 22%));
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 8px 16px rgba(0,0,0,.4);
+  transition:transform .18s ease}
+.c0{--dc:var(--red)}.c1{--dc:var(--pine)}.c2{--dc:var(--blue)}.c3{--dc:var(--plum);--rb:var(--silver)}
+/* Schneehaube */
+.door::before{content:"";position:absolute;left:-3px;right:-3px;top:-7px;height:14px;background:var(--snow);
+  border-radius:14px 14px 9px 9px;box-shadow:0 2px 3px rgba(0,0,0,.18)}
+.door::after{content:"";position:absolute;top:4px;left:20%;width:8px;height:10px;background:var(--snow);border-radius:0 0 6px 6px;
+  box-shadow:34px -3px 0 -1px var(--snow)}
+.door:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.door:focus-visible{outline:3px solid var(--snow);outline-offset:5px}
+.door .num{position:relative;z-index:1;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;
+  font-family:var(--display);font-weight:700;font-size:clamp(17px,4.4vw,24px);line-height:1;font-variant-numeric:tabular-nums;
+  background:var(--snow);color:var(--dc);box-shadow:0 0 0 3px var(--rb),0 3px 8px rgba(0,0,0,.35)}
+.door .star{position:relative;z-index:1;width:20px;height:20px;fill:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+.door.ready{animation:glow 2.6s ease-in-out infinite;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 0 0 3px var(--gold),0 0 26px 6px color-mix(in srgb,var(--gold) 55%,transparent)}
+@keyframes glow{50%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 0 0 3px var(--gold),0 0 10px 2px color-mix(in srgb,var(--gold) 30%,transparent)}}
+.door.opened{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--gold) 28%,transparent),transparent 66%),var(--night-2);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--dc),#fff 30%),0 8px 16px rgba(0,0,0,.4)}
+.door.opened .num{width:auto;height:auto;background:transparent;box-shadow:none;color:var(--frost);font-size:clamp(16px,4vw,21px)}
+.door.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------- Landschaft ---------- */
+.land{position:relative;z-index:1;margin-top:36px}
+.foot{margin:0 0 -6px;text-align:center;color:var(--frost-dim);font-size:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.land svg{display:block;width:100%;height:150px}
+
+/* ---------- Dialog ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  background:var(--snow);color:var(--paper-ink);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(4,9,24,.68);display:flex;align-items:flex-end;justify-content:center;
+  padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:600px){.overlay{align-items:center}}
+.sheet{position:relative;background:var(--paper);color:var(--paper-ink);width:100%;max-width:560px;max-height:100%;overflow:auto;
+  border-radius:22px;padding:30px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:rise .24s ease-out;outline:none;color-scheme:light}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--snow) 10px 20px)}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:700 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--red);border:1.5px solid currentColor;border-radius:999px;padding:6px 11px}
+.dn{color:var(--paper-muted);font-size:14px;font-weight:700}
+.sheet h2{font-family:var(--display);font-weight:900;font-size:clamp(27px,7vw,36px);line-height:1.08;margin:0 0 14px;text-wrap:balance;color:var(--paper-ink)}
+.sheet p{margin:0 0 12px;font-size:18px;line-height:1.55}
+.sheet ol{margin:0 0 14px;padding-left:1.4em;font-size:18px;line-height:1.5;display:grid;gap:8px}
+.sheet ol li::marker{color:var(--red);font-weight:700}
+.sheet .note{font-size:16px;color:var(--paper-muted)}
+.btn{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:50px;border-radius:14px;font:700 17px/1 var(--body);cursor:pointer;padding:0 18px}
+.btn:focus-visible{outline:3px solid var(--paper-ink);outline-offset:3px}
+.reveal{border:0;background:var(--red);color:var(--snow);margin:4px 0 14px}
+.answer{background:color-mix(in srgb,var(--gold) 22%,var(--paper));border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-weight:700;font-size:18px}
+.answer small{display:block;font:700 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.close{border:2px solid color-mix(in srgb,var(--paper-ink) 18%,transparent);background:transparent;color:var(--paper-ink);margin-top:6px}
+
+@media(prefers-reduced-motion:reduce){
+  .sky::before,.sky::after,.door.ready,.sheet,.door.shake{animation:none}
+  .door{transition:none}
+}
+</style>
+
+<div class="sky" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="wrap">
+<header>
+<p class="eyebrow">Testversion · alle Türchen offen</p>
+<h1>Nordlicht</h1>
+<p class="sub">24 Türchen mit Rätseln, Challenges und Aufträgen für Forscherinnen und Erfinderinnen.</p>
+</header>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="banner" id="banner" hidden></div>
+<section class="grid" id="grid" aria-label="Die 24 Türchen"></section>
+</main>
+
+<footer class="land">
+<p class="foot">Jedes Türchen geht an seinem Tag auf. Vorspulen gibt es nicht.</p>
+<svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path d="M0 92 C 180 52, 330 70, 470 84 S 760 46, 920 68 S 1110 88, 1200 66 L1200 150 L0 150 Z" style="fill:#b9cbe0"/>
+  <g style="fill:#163d33">
+    <polygon points="120,96 138,40 156,96"/><polygon points="126,74 138,28 150,74"/>
+    <polygon points="196,88 210,46 224,88"/>
+    <polygon points="640,70 660,14 680,70"/><polygon points="646,48 660,4 674,48"/>
+    <polygon points="700,66 714,30 728,66"/>
+    <polygon points="1010,80 1028,30 1046,80"/><polygon points="1016,58 1028,18 1040,58"/>
+  </g>
+  <g style="fill:#f5f9fd">
+    <polygon points="130,52 138,28 146,52"/><polygon points="652,30 660,4 668,30"/><polygon points="1020,40 1028,18 1036,40"/>
+  </g>
+  <path d="M0 118 C 150 96, 300 104, 420 112 S 700 92, 860 104 S 1080 118, 1200 100 L1200 150 L0 150 Z" style="fill:#e4edf6"/>
+  <g style="fill:#1d5244">
+    <polygon points="330,116 352,52 374,116"/><polygon points="337,90 352,36 367,90"/>
+    <polygon points="880,112 900,58 920,112"/><polygon points="886,88 900,42 914,88"/>
+  </g>
+  <g style="fill:#f5f9fd">
+    <polygon points="343,62 352,36 361,62"/><polygon points="891,64 900,42 909,64"/>
+  </g>
+  <path d="M0 136 C 220 122, 420 130, 600 134 S 980 124, 1200 130 L1200 150 L0 150 Z" style="fill:#f5f9fd"/>
+</svg>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1"></div></div>
+
+<script>
+(function(){
+  var YEAR=2026, SLUG="nordlicht-test", SUFFIX="";
+  var DOORS=[{"t": "Rätsel", "h": "Die Landkarte", "p": ["Ich habe Städte, aber keine Häuser. Ich habe Berge, aber keine Bäume. Ich habe Wasser, aber keine Fische. Was bin ich?"], "a": "Eine Landkarte."}, {"t": "Klavier", "h": "Jingle Bells zu zweit", "p": ["Heute geht es ans Klavier. Deine Schwester lernt in ihrem Kalender die Melodie von »Jingle Bells«. Du spielst die Begleitung mit der linken Hand.", "So geht es beim Refrain:"], "s": ["»Jingle bells, jingle bells, jingle all the way«: tiefes C, immer im Takt.", "»Oh what fun«: wechsle zu F.", "»it is to ride in a«: zurück zu C.", "»one-horse open sleigh«: G."], "z": ["Übt ab jetzt ein paarmal zusammen. An Heiligabend spielt ihr das Lied unterm Baum."]}, {"t": "Zeichnen", "h": "Weihnachts-Pixelfigur", "p": ["In Crossy Road sieht alles aus wie aus kleinen Würfeln. Heute erfindest du eine eigene Figur in diesem Stil.", "Nimm Karopapier und male einzelne Kästchen aus. So entsteht eine Pixel-Figur: ein Rentier, ein Lebkuchenmann oder ein Pferd mit Weihnachtsmütze.", "Gib deiner Figur einen Namen. Was kann sie besonders gut?"]}, {"t": "Rätsel", "h": "Der Hochspringer", "p": ["Welches Pferd kann höher springen als ein Haus?"], "a": "Jedes Pferd. Häuser können nämlich gar nicht springen.", "z": ["Stell das Rätsel heute jemandem aus deiner Klasse oder aus dem Reitstall."]}, {"t": "Mach mit", "h": "Stiefel-Abend", "p": ["Morgen ist Nikolaus. Putze heute Abend deine Stiefel oder Schuhe und stelle sie vor die Tür.", "Bonus für Profis: Lege einen kleinen Zettel mit einem Dankeschön hinein."]}, {"t": "Wusstest du?", "h": "Vom Nikolaus zu Santa Claus", "p": ["Der heilige Nikolaus lebte vor über 1.600 Jahren in Myra, im Gebiet der heutigen Türkei. Man erzählt sich, dass er Menschen in Not geholfen hat.", "Der Name »Santa Claus« kommt von »Sinterklaas«. So heißt der Nikolaus auf Niederländisch. In den Niederlanden wird er am Abend des 5. Dezember gefeiert.", "Deine Aufgabe: Frage jemanden in deiner Familie, wie er als Kind den Nikolaustag gefeiert hat."]}, {"t": "Rätsel", "h": "Die falschen Schilder", "p": ["Unter dem Weihnachtsbaum stehen drei Kisten. Auf den Schildern steht »Schoko«, »Gummibärchen« und »Gemischt«.", "Ein Wichtel hat die Schilder vertauscht. Kein einziges hängt an der richtigen Kiste.", "Du darfst aus einer einzigen Kiste ein einziges Teil ziehen, ohne hineinzuschauen. Aus welcher Kiste ziehst du, damit du danach alle Schilder richtig aufhängen kannst?"], "a": "Aus der Kiste mit dem Schild »Gemischt«. Weil ihr Schild falsch ist, ist darin nur eine Sorte. Ziehst du zum Beispiel Schoko, ist das die Schoko-Kiste. Die Kiste mit dem Schild »Gummibärchen« kann dann nicht die Gummibärchen-Kiste sein, also ist sie die gemischte. Die letzte Kiste ist die mit den Gummibärchen."}, {"t": "Schreiben", "h": "Sechs-Wörter-Geschichte", "p": ["Erzähle eine ganze Geschichte in genau sechs Wörtern. Das geht wirklich! Ein Beispiel: »Das Pony fand allein nach Hause.«", "Schreibe drei Versionen: eine über ein Pferd, eine über dein Lieblingsbuch und eine, die so spannend ist, dass man unbedingt mehr wissen will. Lies sie jemandem vor. Welche gefällt am besten?"]}, {"t": "Gute Tat", "h": "Geheime Komplimente", "p": ["Schreibe für jede Person in deiner Familie einen kleinen Zettel mit einem Kompliment. Was magst du an Mama, an Papa und an deiner Schwester besonders?", "Verstecke die Zettel an Stellen, wo sie bald gefunden werden: in einer Jackentasche, in einem Schuh oder im Federmäppchen.", "Verrate nicht, dass du es warst!"]}, {"t": "Rätsel", "h": "Buchstabensalat", "p": ["Ein Wichtel hat die Buchstaben durcheinandergewirbelt. Welche Weihnachtswörter sind das?", "ZEKRE · NEITRER · NABUNATMEN · TICHLSTEN"], "a": "KERZE · RENTIER · TANNENBAUM · SCHLITTEN", "z": ["Bonus: Wirble selbst ein Wort durcheinander und lass es jemanden raten."]}, {"t": "Wusstest du?", "h": "Pferde-Geheimnisse", "p": ["Pferde haben ihre Augen seitlich am Kopf. Damit sehen sie fast rundherum. Nur direkt hinter sich und direkt vor ihrer Nase sehen sie nichts. Deshalb sprichst du ein Pferd an, bevor du hinter ihm vorbeigehst.", "Pferde können im Stehen dösen. Ihre Beine haben eine Art Einrast-Mechanismus, damit sie dabei nicht umfallen. Für den Tiefschlaf legen sie sich aber hin, und zwar nur, wenn sie sich sicher fühlen.", "Deine Aufgabe: Beobachte beim nächsten Reiten die Ohren deines Pferdes. Wohin zeigen sie, wenn es dir zuhört? Und wohin, wenn es sich ärgert?"]}, {"t": "Rätsel", "h": "Geheimbotschaft", "p": ["Hier ist ein Geheimcode. Jeder Buchstabe ist um eine Stelle im Alphabet nach vorne geschoben: Aus A wird B, aus B wird C und so weiter.", "Entschlüssele dieses Wort: MFCLVDIFO", "Tipp: Es ist ein würziges Gebäck, das es im Dezember überall gibt."], "a": "LEBKUCHEN. Du gehst bei jedem Buchstaben einen Schritt zurück: Aus M wird L, aus F wird E und so weiter.", "z": ["Bonus: Schreibe selbst eine Geheimbotschaft und lass jemanden raten."]}, {"t": "Mach mit", "h": "Das Familien-Quiz", "p": ["Denke dir fünf Fragen über deine Familie aus, zum Beispiel: Was war Opas erstes Auto? Welches Eis mag Mama am liebsten?", "Stelle die Fragen beim Abendessen. Die anderen raten. Wer die meisten Antworten richtig hat, gewinnt."]}, {"t": "Gute Tat", "h": "Eine echte Karte", "p": ["Schreibe eine Karte an einen Menschen, den du magst: Oma, Opa, deine Lehrerin oder eine Freundin. Karte und Briefmarke liegen bereit.", "Schreibe drei Dinge auf, die du an dieser Person besonders magst. Morgen früh wirft ein Erwachsener die Karte ein, dann kommt sie noch vor Weihnachten an."]}, {"t": "Witz", "h": "Why did the chicken …?", "p": ["Der bekannteste Witz auf Englisch: »Why did the chicken cross the road?«"], "a": "»To get to the other side!« Und die Crossy-Road-Version: Weil es endlich einen neuen Highscore holen wollte!", "z": ["Bonus: Erzähle den Witz heute beim Cheerleading."]}, {"t": "Wichtelpost", "h": "Post für deine Schwester", "p": ["Heute bist du die Wichtelpost! Schreib deiner Schwester einen kleinen Brief: Was magst du an ihr? Was war euer schönstes Erlebnis in diesem Jahr?", "Falte den Brief klein und verstecke ihn unter ihrem Kopfkissen. Nichts verraten!"]}, {"t": "Cheerleading", "h": "Dein Weihnachts-Cheer", "p": ["Erfinde einen Weihnachts-Cheer! Er besteht aus zwei Teilen."], "s": ["Ein Spruch mit Reim, zum Beispiel: »Rot und Grün und Glitzerstern, Weihnachten, das haben wir gern!«", "Eine Bewegungsfolge über 8 Counts, die zum Spruch passt, mit Armbewegungen, Klatschen und einem Sprung am Ende.", "Übe, bis alles sitzt. Morgen beim Training kannst du ihn deinem Team zeigen."]}, {"t": "Wusstest du?", "h": "Wie entsteht ein Nordlicht?", "p": ["Nordlichter entstehen, wenn winzige geladene Teilchen von der Sonne auf die Lufthülle der Erde treffen. Dabei leuchten Gase in der Luft grün, rot oder violett.", "Meistens sieht man sie weit im Norden, zum Beispiel in Norwegen oder Island. Bei besonders starken Sonnenstürmen, wie im Mai 2024, waren sie sogar in Deutschland zu sehen.", "Wenn du Lust hast: Male ein Nordlicht. Male den Himmel mit Buntstiften ganz dunkel aus und zeichne darüber wellige Streifen in Grün, Türkis und Violett."]}, {"t": "Gute Tat", "h": "Vorlese-Abend", "p": ["Heute liest du deiner Schwester vor dem Schlafen etwas vor. Lass sie aussuchen: ein Kapitel aus einem Buch, das sie mag, oder eine Weihnachtsgeschichte.", "Mach es gemütlich, mit Taschenlampe und Kuscheldecke. Wer schläft zuerst ein?"]}, {"t": "Gute Tat", "h": "Ein Anruf", "p": ["Rufe heute jemanden an oder schicke eine Sprachnachricht an einen Menschen, der sich bestimmt freut, zum Beispiel Oma, Opa oder jemanden, der weit weg wohnt.", "Erzähle drei Dinge aus deiner Woche und frage nach etwas Schönem, das die Person erlebt hat."]}, {"t": "Wusstest du?", "h": "Der kürzeste Tag", "p": ["Um den 21. Dezember herum ist bei uns die Wintersonnenwende. Das ist der Tag mit den wenigsten Stunden Tageslicht im ganzen Jahr.", "Der Grund ist die schiefe Erdachse. Sie ist um etwa 23,4 Grad geneigt, und deshalb steht die Sonne im Winter bei uns tief am Himmel.", "Forscheraufgabe: Finde heraus, wann heute die Sonne auf- und untergeht, und rechne die Länge des Tages aus. Prüfe in einer Woche noch einmal nach."]}, {"t": "Gute Tat", "h": "Danke an deine Trainerin", "p": ["Heute ist das letzte Cheerleading-Training vor Weihnachten. Schreib deiner Trainerin eine Karte oder einen Zettel: Danke für das Jahr!", "Schreib dazu, was dir beim Training am meisten Spaß gemacht hat. Wenn du magst, dichtest du einen kleinen Cheer-Reim für sie.", "Nimm die Karte heute mit zum Training."]}, {"t": "Spielen", "h": "Schleich-Fotoshooting", "p": ["Heute bist du Fotografin! Stell deine Schleich-Pferde zu einer Weihnachtsszene auf, zum Beispiel vor dem Weihnachtsbaum oder am Fenster.", "Mach mit dem iPad drei Fotos aus verschiedenen Blickwinkeln: von oben, von der Seite und ganz nah auf Pferdehöhe.", "Welches Foto ist am schönsten? Zeig es heute Abend deiner Familie."]}, {"t": "Zum Schluss", "h": "Die Zeitkapsel", "p": ["Frohe Weihnachten! Das letzte Türchen ist da.", "Schreibe auf einen Zettel das Schönste aus deinem Dezember und was du dir fürs neue Jahr wünschst. Falte ihn und lege ihn in eine Schachtel.", "Öffne die Schachtel am 1. Dezember nächstes Jahr. Dann weißt du wieder, wie es war.", "Und dann ist Zeit für euer Konzert: Spielt zusammen »Jingle Bells« unterm Baum!"]}];
+  var ORDER=[14, 3, 21, 8, 17, 1, 24, 10, 5, 19, 12, 6, 23, 2, 16, 9, 20, 4, 13, 22, 7, 18, 11, 15];
+  var $=function(id){return document.getElementById(id)};
+  var grid=$('grid'), statusEl=$('status'), banner=$('banner'), toast=$('toast'), overlay=$('overlay'), sheet=$('sheet');
+  var KEY='adv-'+SLUG+'-'+YEAR, opened={}, lastBtn=null, toastTimer=null;
+  try{opened=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){opened={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}}
+  function preview(){return location.hash==='#eltern'}
+  function dayNum(){return 24;var d=new Date(),y=d.getFullYear();if(y>YEAR)return 99;if(y<YEAR)return 0;return d.getMonth()===11?d.getDate():0}
+  function unlocked(n){return preview()||n<=dayNum()}
+  var STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L14.9 8.6L21.5 9.4L16.6 14L17.9 20.6L12 17.3L6.1 20.6L7.4 14L2.5 9.4L9.1 8.6Z"/></svg>';
+  var btns={};
+  ORDER.forEach(function(n,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='door c'+(i%4);b.setAttribute('data-n',n);
+    b.addEventListener('click',function(){openDoor(n,b)});
+    grid.appendChild(b);btns[n]=b;
+  });
+  function update(){
+    var pv=preview(),dn=dayNum(),count=0;
+    for(var n=1;n<=24;n++){
+      var b=btns[n],isOpen=!!opened[n],ok=unlocked(n);
+      if(isOpen)count++;
+      b.classList.toggle('opened',isOpen);
+      b.classList.toggle('ready',ok&&!isOpen&&!pv);
+      b.innerHTML=(isOpen?STAR:'')+'<span class="num">'+n+'</span>';
+      b.setAttribute('aria-label','Türchen '+n+(isOpen?', schon geöffnet':ok?', kann geöffnet werden':', noch zu'));
+    }
+    banner.hidden=!pv;
+    if(pv)banner.textContent='Eltern-Vorschau: Alle Türchen lassen sich öffnen. Was du hier öffnest, wird nicht als geöffnet gespeichert.';
+    var msg;
+    if(dn===0){
+      var days=Math.ceil((new Date(YEAR,11,1)-new Date())/864e5);
+      msg=days<=1?'Morgen geht das erste Türchen auf.':'Noch '+days+' Tage, dann geht Türchen 1 auf.';
+    }else if(dn<=24){
+      msg='Heute ist Türchen '+dn+' dran. '+count+' von 24 sind schon offen.';
+    }else{
+      msg='Frohe Weihnachten! '+count+' von 24 Türchen hast du geöffnet.';
+    }
+    statusEl.textContent=pv?'Alle 24 Türchen sind in der Vorschau offen.':msg;
+  }
+  function showToast(m){
+    toast.textContent=m;toast.hidden=false;clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.hidden=true},2800);
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function openDoor(n,b){
+    if(!unlocked(n)){
+      showToast('Türchen '+n+' geht am '+n+'. Dezember auf.'+SUFFIX);
+      b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;
+    }
+    var d=DOORS[n-1];
+    sheet.textContent='';
+    var meta=el('div','meta');meta.appendChild(el('span','chip',d.t));meta.appendChild(el('span','dn','Türchen '+n));
+    sheet.appendChild(meta);
+    var h=el('h2',null,d.h);h.id='dlgTitle';sheet.appendChild(h);
+    (d.p||[]).forEach(function(t){sheet.appendChild(el('p',null,t))});
+    if(d.s){var ol=el('ol');d.s.forEach(function(t){ol.appendChild(el('li',null,t))});sheet.appendChild(ol)}
+    if(d.a){
+      var label=d.t==='Witz'?'Pointe zeigen':'Lösung zeigen';
+      var rb=el('button','btn reveal',label);rb.type='button';rb.setAttribute('aria-expanded','false');
+      var ans=el('div','answer');ans.hidden=true;
+      var sm=el('small',null,d.t==='Witz'?'Pointe':'Lösung');ans.appendChild(sm);ans.appendChild(document.createTextNode(d.a));
+      rb.addEventListener('click',function(){ans.hidden=false;rb.hidden=true;rb.setAttribute('aria-expanded','true')});
+      sheet.appendChild(rb);sheet.appendChild(ans);
+    }
+    (d.z||[]).forEach(function(t){sheet.appendChild(el('p','note',t))});
+    var cb=el('button','btn close','Türchen zumachen');cb.type='button';cb.addEventListener('click',closeSheet);
+    sheet.appendChild(cb);
+    overlay.hidden=false;document.documentElement.classList.add('lock');
+    lastBtn=b;sheet.scrollTop=0;sheet.focus();
+    if(!preview()){opened[n]=1;save()}
+    update();
+  }
+  function closeSheet(){
+    overlay.hidden=true;document.documentElement.classList.remove('lock');
+    if(lastBtn)lastBtn.focus();
+  }
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closeSheet()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeSheet()});
+  window.addEventListener('hashchange',update);
+  update();
+})();
+
+/* Schneefall */
+(function(){
+  var c=document.getElementById('snow'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'), flakes=[], w=0, h=0, dpr=1;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2); w=window.innerWidth; h=window.innerHeight;
+    c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(140,Math.round(w*h/9000));
+    flakes=[]; for(var i=0;i<count;i++) flakes.push(make(true));
+    if(still) draw();
+  }
+  function make(anywhere){
+    var r=0.8+Math.random()*2.2;
+    return {x:Math.random()*w, y:anywhere?Math.random()*h:-6, r:r, vy:0.25+r*0.28, sway:Math.random()*Math.PI*2, a:0.45+Math.random()*0.5};
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      ctx.globalAlpha=f.a; ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fillStyle='#f5f9fd'; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function tick(){
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i]; f.sway+=0.012; f.y+=f.vy; f.x+=Math.sin(f.sway)*0.35;
+      if(f.y>h+6){flakes[i]=make(false)}
+      if(f.x<-6)f.x=w+6; else if(f.x>w+6)f.x=-6;
+    }
+    draw(); requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  if(!still) requestAnimationFrame(tick);
+})();
+</script>
+
+
+</body></html>
