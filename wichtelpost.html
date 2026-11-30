@@ -59,7 +59,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,14vw,82px);li
 .door:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
 .door.ready{animation:glow 2.6s ease-in-out infinite;filter:drop-shadow(0 0 4px var(--gold)) drop-shadow(0 0 12px var(--gold))}
 @keyframes glow{50%{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 5px 6px rgba(42,34,56,.28))}}
-.door.opened .house{background:linear-gradient(180deg,color-mix(in srgb,var(--dc),#3b1d14 48%) 0 34%,transparent 34%),radial-gradient(circle at 50% 66%,color-mix(in srgb,var(--window-lit) 80%,transparent) 0,transparent 64%),color-mix(in srgb,var(--dc) 14%,#fffaf0)}.door.opened .num{width:auto;height:auto;background:transparent;color:var(--ink);box-shadow:none;font-size:clamp(16px,4vw,21px)}.door.opened .star{width:28px;height:28px;fill:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+.door.opened .num{background:var(--window-lit);color:var(--ink);box-shadow:0 0 0 3px var(--snow),0 0 16px 4px color-mix(in srgb,var(--window-lit) 70%,transparent)}
 .door.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 
