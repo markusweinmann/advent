@@ -1,0 +1,17 @@
+{
+ "name": "Nordlicht",
+ "short_name": "Nordlicht",
+ "start_url": "nordlicht.html",
+ "scope": "nordlicht.html",
+ "display": "standalone",
+ "background_color": "#0a1530",
+ "theme_color": "#0a1530",
+ "icons": [
+  {
+   "src": "nordlicht-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

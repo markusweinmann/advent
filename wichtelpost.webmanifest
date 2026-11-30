@@ -1,0 +1,17 @@
+{
+ "name": "Wichtelpost",
+ "short_name": "Wichtelpost",
+ "start_url": "wichtelpost.html",
+ "scope": "wichtelpost.html",
+ "display": "standalone",
+ "background_color": "#8dbfe4",
+ "theme_color": "#8dbfe4",
+ "icons": [
+  {
+   "src": "wichtelpost-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Wichtelpost</title><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wichtelpost"><meta name="theme-color" content="#8dbfe4"><link rel="apple-touch-icon" href="wichtelpost-icon.png"><link rel="manifest" href="wichtelpost.webmanifest"></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: Verschneites Wichteldorf am Winternachmittag. Jedes Türchen ist ein Häuschen; geöffnete Türchen bekommen ein erleuchtetes Fenster.
+   Bewusst eine einzige helle Bildwelt (Schneetag), alle Farben explizit gesetzt. */
+:root{
+  --sky-top:#8dbfe4; --sky-mid:#c3dff2; --sky-low:#edf5fb;
+  --ink:#2a2238; --muted:#5d5670; --paper:#fffdfb; --snow:#ffffff;
+  --red:#c8343f; --green:#2f7d57; --mustard:#d99a2b; --blue:#3f6fb0;
+  --window-dark:#2b3656; --window-lit:#ffd86b; --gold:#f2b42f;
+  --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html.lock,html.lock body{overflow:hidden}
+html{background:var(--sky-low)}
+body{margin:0;color:var(--ink);font:400 17px/1.5 var(--body);
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 38%,var(--sky-low) 80%) fixed,var(--sky-low)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-block:20px 8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lights{display:block;width:100%;height:46px;margin:0 0 10px}
+.lights .bulb{animation:twinkle 2.4s ease-in-out infinite}
+.lights .b2{animation-delay:.8s}.lights .b3{animation-delay:1.6s}
+@keyframes twinkle{50%{opacity:.45}}
+.eyebrow{margin:0 0 4px;font:800 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,14vw,82px);line-height:1;margin:0;color:var(--red);letter-spacing:-.01em;text-wrap:balance;
+  text-shadow:0 3px 0 var(--snow),0 6px 14px rgba(42,34,56,.18)}
+.sub{margin:12px 0 0;color:var(--ink);max-width:46ch;font-weight:600}
+.status{display:inline-block;margin:18px 0 24px;padding:8px 16px;border-radius:999px;font-weight:800;color:var(--snow);background:var(--green);
+  box-shadow:0 3px 0 color-mix(in srgb,var(--green),#000 30%)}
+.banner{border:2px dashed var(--red);border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:15px;background:var(--paper)}
+
+/* ---------- Häuschen ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px;padding:6px 4px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}}
+.door{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;background:transparent;
+  position:relative;min-width:0;max-width:100%;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:16%;gap:3px;-webkit-tap-highlight-color:transparent;transition:transform .18s ease;
+  filter:drop-shadow(0 5px 6px rgba(42,34,56,.28))}
+.c0{--dc:var(--red)}.c1{--dc:var(--green)}.c2{--dc:var(--mustard)}.c3{--dc:var(--blue)}
+.house,.roofsnow{position:absolute;inset:0;pointer-events:none}
+.house{clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%);
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--dc),#3b1d14 48%) 0 34%,transparent 34%),
+    repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.08) 14px 16px),
+    linear-gradient(180deg,color-mix(in srgb,var(--dc),#fff 10%),color-mix(in srgb,var(--dc),#000 14%))}
+.roofsnow{background:var(--snow);clip-path:polygon(50% 0,100% 34%,100% 41%,92% 38%,84% 42%,50% 11%,16% 42%,8% 38%,0 41%,0 34%)}
+.door .num{position:relative;z-index:1;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:45% 45% 10px 10px;
+  font-family:var(--display);font-weight:700;font-size:clamp(17px,4.4vw,24px);line-height:1;font-variant-numeric:tabular-nums;
+  background:var(--window-dark);color:var(--snow);box-shadow:0 0 0 3px var(--snow)}
+.door .star{position:relative;z-index:1;width:18px;height:18px;fill:var(--window-lit);filter:drop-shadow(0 0 4px var(--gold))}
+.door:hover{transform:translateY(-3px)}
+.door:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.door.ready{animation:glow 2.6s ease-in-out infinite;filter:drop-shadow(0 0 4px var(--gold)) drop-shadow(0 0 12px var(--gold))}
+@keyframes glow{50%{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 5px 6px rgba(42,34,56,.28))}}
+.door.opened .num{background:var(--window-lit);color:var(--ink);box-shadow:0 0 0 3px var(--snow),0 0 16px 4px color-mix(in srgb,var(--window-lit) 70%,transparent)}
+.door.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------- Schneelandschaft ---------- */
+.land{position:relative;z-index:1;margin-top:30px}
+.foot{margin:0 0 -4px;text-align:center;color:var(--muted);font-size:14px;font-weight:700;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.land svg{display:block;width:100%;height:130px}
+
+/* ---------- Dialog ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  background:var(--ink);color:var(--snow);padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;
+  max-width:calc(100vw - 32px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(30,26,48,.55);display:flex;align-items:flex-end;justify-content:center;
+  padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:600px){.overlay{align-items:center}}
+.sheet{position:relative;background:var(--paper);color:var(--ink);width:100%;max-width:560px;max-height:100%;overflow:auto;
+  border-radius:22px;padding:30px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .24s ease-out;outline:none}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--snow) 10px 20px,var(--green) 20px 30px,var(--snow) 30px 40px)}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font:800 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--red);border:1.5px solid currentColor;border-radius:999px;padding:6px 11px}
+.dn{color:var(--muted);font-size:14px;font-weight:700}
+.sheet h2{font-family:var(--display);font-weight:700;font-size:clamp(27px,7vw,35px);line-height:1.1;margin:0 0 14px;text-wrap:balance;color:var(--ink)}
+.sheet p{margin:0 0 12px;font-size:18px;line-height:1.55}
+.sheet ol{margin:0 0 14px;padding-left:1.4em;font-size:18px;line-height:1.5;display:grid;gap:8px}
+.sheet ol li::marker{color:var(--red);font-weight:800}
+.sheet .note{font-size:16px;color:var(--muted)}
+.btn{appearance:none;-webkit-appearance:none;display:block;width:100%;min-height:50px;border-radius:14px;font:800 17px/1 var(--body);cursor:pointer;padding:0 18px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.reveal{border:0;background:var(--red);color:var(--snow);margin:4px 0 14px;box-shadow:0 3px 0 color-mix(in srgb,var(--red),#000 30%)}
+.answer{background:color-mix(in srgb,var(--window-lit) 35%,var(--paper));border-radius:14px;padding:12px 14px;margin:4px 0 14px;font-weight:800;font-size:18px}
+.answer small{display:block;font:800 12px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.close{border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;color:var(--ink);margin-top:6px}
+
+@media(prefers-reduced-motion:reduce){
+  .lights .bulb,.door.ready,.sheet,.door.shake{animation:none}
+  .door{transition:none}
+}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="wrap">
+<header>
+<svg class="lights" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="garland" width="120" height="46" patternUnits="userSpaceOnUse">
+      <path d="M0 8 Q 30 26 60 8 T 120 8" style="fill:none;stroke:#3a4a3f;stroke-width:2"/>
+      <rect x="13" y="14" width="6" height="5" rx="1" style="fill:#3a4a3f"/>
+      <ellipse class="bulb" cx="16" cy="27" rx="6" ry="9" style="fill:#e8414e"/>
+      <rect x="43" y="14" width="6" height="5" rx="1" style="fill:#3a4a3f"/>
+      <ellipse class="bulb b2" cx="46" cy="27" rx="6" ry="9" style="fill:#f2b42f"/>
+      <rect x="73" y="14" width="6" height="5" rx="1" style="fill:#3a4a3f"/>
+      <ellipse class="bulb b3" cx="76" cy="27" rx="6" ry="9" style="fill:#3fae74"/>
+      <rect x="101" y="14" width="6" height="5" rx="1" style="fill:#3a4a3f"/>
+      <ellipse class="bulb b2" cx="104" cy="27" rx="6" ry="9" style="fill:#4f8be0"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="46" fill="url(#garland)"/>
+</svg>
+<p class="eyebrow">Adventskalender 2026</p>
+<h1>Wichtelpost</h1>
+<p class="sub">24 Türchen mit Rätseln, Witzen, Basteleien und kleinen Wichtelaufträgen.</p>
+</header>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="banner" id="banner" hidden></div>
+<section class="grid" id="grid" aria-label="Die 24 Türchen"></section>
+</main>
+
+<footer class="land">
+<p class="foot">Jedes Türchen geht an seinem Tag auf. Spicken gilt nicht.</p>
+<svg viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path d="M0 80 C 200 46, 380 62, 560 74 S 880 40, 1040 58 S 1160 72, 1200 64 L1200 130 L0 130 Z" style="fill:#dbe9f4"/>
+  <g style="fill:#2f6b4d">
+    <polygon points="90,86 110,30 130,86"/><polygon points="96,64 110,18 124,64"/>
+    <polygon points="760,62 778,16 796,62"/><polygon points="766,42 778,4 790,42"/>
+    <polygon points="1100,74 1116,32 1132,74"/>
+  </g>
+  <g style="fill:#ffffff">
+    <polygon points="102,40 110,18 118,40"/><polygon points="771,24 778,4 785,24"/><polygon points="1110,48 1116,32 1122,48"/>
+  </g>
+  <path d="M0 106 C 160 88, 340 96, 520 100 S 860 84, 1000 94 S 1140 104, 1200 96 L1200 130 L0 130 Z" style="fill:#ffffff"/>
+</svg>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1"></div></div>
+
+<script>
+(function(){
+  var YEAR=2026, SLUG="wichtelpost", SUFFIX=" Noch ein bisschen Geduld.";
+  var DOORS=[{"t": "Schreiben", "h": "Dezember-Freuden", "p": ["Willkommen im Dezember! Nimm einen Zettel und schreibe drei Dinge auf, auf die du dich in diesem Monat freust.", "Hänge den Zettel an den Kühlschrank oder an deine Zimmertür. Am 24. Dezember schaust du nach, was davon wahr geworden ist."]}, {"t": "Klavier", "h": "Jingle Bells", "p": ["Heute lernst du ein Weihnachtslied auf dem Klavier: »Jingle Bells«. Das sind die Töne für den Refrain:"], "s": ["Jingle bells, jingle bells: E E E – E E E", "Jingle all the way: E G C D E", "Oh what fun it is to ride in a one-horse open sleigh, hey: F F F F F E E E E E D D E D G"], "z": ["Übe jeden Tag ein bisschen. Deine Schwester lernt die Begleitung dazu. An Heiligabend gebt ihr unterm Baum ein Konzert!"]}, {"t": "Malen", "h": "Kuscheltier-Steckbrief", "p": ["Such dir dein liebstes Kuscheltier aus und male es ab.", "Schreibe dazu: Wie heißt es? Wie alt ist es? Was isst es am liebsten? Was kann es besonders gut?", "Häng den Steckbrief neben dein Bett."]}, {"t": "Witz", "h": "Der Pferde-Witz", "p": ["Warum tragen Pferde keine Schuhe?"], "a": "Weil sie schon Hufeisen haben!", "z": ["Erzähle den Witz heute beim Abendessen."]}, {"t": "Mach mit", "h": "Stiefel raus!", "p": ["Morgen ist Nikolaustag. Putze heute einen Schuh oder Stiefel richtig schön sauber und stelle ihn vor die Tür oder ans Fenster.", "Tipp: Male ein kleines Bild und lege es in den Stiefel. Der Nikolaus freut sich bestimmt."]}, {"t": "Wusstest du?", "h": "Wer war der Nikolaus?", "p": ["Der heilige Nikolaus war ein Bischof. Er lebte vor über 1.600 Jahren in der Stadt Myra. Dort liegt heute die Türkei.", "Er ist dafür bekannt, dass er Menschen geholfen hat. Deshalb gibt es am 6. Dezember kleine Überraschungen.", "Deine Aufgabe: Mache heute jemandem eine kleine Freude, zum Beispiel mit einem gemalten Bild oder einer netten Nachricht."]}, {"t": "Schreiben", "h": "Wunschzettel mit Twist", "p": ["Schreibe deinen Wunschzettel. Es gibt eine Regel: Der erste Wunsch ist für eine andere Person.", "Wem schenkst du den ersten Wunsch? Was würde sich diese Person wünschen?"]}, {"t": "Rätsel", "h": "Nass vom Trocknen", "p": ["Ich werde nasser, je mehr ich dich trockne. Was bin ich?"], "a": "Ein Handtuch."}, {"t": "Kuscheln", "h": "Kuscheltier-Besuch", "p": ["Such eines deiner Kuscheltiere aus und leih es heute Nacht deiner Schwester.", "Leg einen Zettel dazu: »Ich passe heute Nacht auf dich auf.« Morgen darf es wieder zu dir zurück."]}, {"t": "Wusstest du?", "h": "Kleine Pferde", "p": ["Ein Pferdebaby heißt Fohlen. Ein Fohlen kann schon kurz nach der Geburt aufstehen und laufen.", "Pferde können im Stehen dösen. Zum richtigen Schlafen legen sie sich aber hin.", "Deine Aufgabe: Male ein Fohlen mit seiner Mama. Schenk das Bild jemandem, zum Beispiel Oma und Opa. Sie freuen sich bestimmt!"]}, {"t": "Wusstest du?", "h": "Rentiere", "p": ["Bei fast allen Hirschen haben nur die Männchen ein Geweih. Bei Rentieren tragen auch die Weibchen eins.", "Ihre Hufe sind breit. Das hilft ihnen, im Schnee nicht einzusinken.", "Deine Aufgabe: Male ein Rentier mit dem allergrößten Geweih, das du dir vorstellen kannst."]}, {"t": "Kuscheln", "h": "Kuscheltier-Hörbuch-Abend", "p": ["Heute ist Kuscheltier-Abend! Hole alle deine Kuscheltiere. Baue mit Decken und Kissen ein großes Kuschelnest.", "Setze die Kuscheltiere um dich herum. Dann hört ihr zusammen ein Hörbuch. Oder du liest ihnen aus deinem Lieblingsbuch vor.", "Wenn du heute Besuch zum Übernachten hast, darf er mitkuscheln. Welches Kuscheltier hat am besten zugehört?"]}, {"t": "Basteln", "h": "Papierschneeflocke", "p": ["Du brauchst Papier, eine Schere und etwas Geduld."], "s": ["Nimm ein quadratisches Blatt Papier. Aus einem normalen Blatt faltest du ein Quadrat und schneidest den Rest ab.", "Falte das Quadrat zweimal in der Mitte, sodass ein kleines Quadrat entsteht.", "Schneide aus den Rändern Dreiecke, Halbkreise und Zacken heraus.", "Falte das Papier vorsichtig auf. Deine Schneeflocke ist fertig!", "Hänge sie ans Fenster. Je mehr, desto schöner."]}, {"t": "Spielen", "h": "Weihnachten im Schleich-Stall", "p": ["Deine Schleich-Tiere feiern heute Weihnachten!", "Stell deine Pferde zu einem Weihnachtsbild auf. Ein kleiner Zweig wird zum Tannenbaum, ein Stück Watte oder ein Taschentuch zu Schnee.", "Gib jedem Tier ein winziges Geschenk aus einem Papierschnipsel. Wer bekommt das schönste?"]}, {"t": "Witz", "h": "Der Geister-Witz", "p": ["Warum können Geister so schlecht lügen?"], "a": "Weil man sie so leicht durchschauen kann!"}, {"t": "Wichtelpost", "h": "Post für deine Schwester", "p": ["Heute bist du die Wichtelpost! Schreib deiner Schwester einen kleinen Brief. Was magst du an ihr? Du kannst auch etwas dazu malen.", "Falte den Brief klein und verstecke ihn unter ihrem Kopfkissen. Psst, nichts verraten!"]}, {"t": "Spielen", "h": "Auto-Slalom", "p": ["Stell fünf Kuscheltiere in einer Reihe auf. Lass zwischen ihnen etwas Platz.", "Fahre mit deinem ferngesteuerten Auto Slalom um die Kuscheltiere, hin und zurück. Kein Kuscheltier darf umfallen!", "Wie oft schaffst du es ohne Fehler?"], "z": ["Tipp: Lade den Akku vorher auf."]}, {"t": "Gute Tat", "h": "Heimlicher Helfer", "p": ["Heute bist du ein Wichtel! Tu etwas für deine Familie, ohne dass dich jemand darum bittet. Zum Beispiel den Tisch decken, Schuhe aufräumen oder beim Abwasch helfen.", "Ob jemand merkt, wer es war? Du darfst schweigen."]}, {"t": "Cheerleading", "h": "Dein Cheer-Sprung", "p": ["Übe heute deinen liebsten Cheer-Sprung fünfmal hintereinander. Zum Beispiel einen Stern-Sprung mit Armen und Beinen weit auseinander.", "Zeig ihn deiner Familie. Jeder gibt dir Punkte von 1 bis 10. Wie viele Punkte schaffst du?"], "z": ["Spring dort, wo genug Platz ist und nichts herunterfallen kann."]}, {"t": "Gute Tat", "h": "Tisch-Überraschung", "p": ["Heute überraschst du deine Familie beim Abendessen.", "Male für jeden Platz einen Stern oder ein Herz und schreib den Namen darauf. Lege sie auf die Teller, bevor alle zum Essen kommen.", "Wer freut sich am meisten?"]}, {"t": "Wusstest du?", "h": "Der kürzeste Tag", "p": ["Um den 21. Dezember herum ist der kürzeste Tag des ganzen Jahres. Die Sonne ist dann nur kurz am Himmel.", "Danach werden die Tage langsam wieder länger. Das Licht kommt zurück!", "Deine Aufgabe: Zünde heute Abend mit einem Erwachsenen eine Kerze an und genieße einen Moment die Ruhe."]}, {"t": "Gute Tat", "h": "Danke an deine Trainerin", "p": ["Heute ist das letzte Cheerleading-Training vor Weihnachten. Mal deiner Trainerin ein Danke-Bild, zum Beispiel einen Cheerleader mit Pompons unterm Weihnachtsbaum.", "Schreib »Danke!« und deinen Namen darauf. Nimm das Bild heute mit zum Training."]}, {"t": "Basteln", "h": "Gutscheine zum Verschenken", "p": ["Du brauchst Papier und Stifte."], "s": ["Schneide drei kleine Karten aus Papier aus.", "Schreibe darauf, was du schenkst: einmal Vorlesen, einmal Abwaschen, eine Umarmung oder ein selbstgemaltes Bild.", "Verziere die Karten schön und verstecke sie bis morgen."]}, {"t": "Zum Schluss", "h": "Frohe Weihnachten!", "p": ["Heute ist Heiligabend. Das letzte Türchen ist da!", "Dein letzter Wichtelauftrag: Sage heute drei Menschen danke und erkläre ihnen auch, wofür.", "Und jetzt ist Zeit für euer Konzert: Spielt eurer Familie »Jingle Bells« vor!", "Das Wichtelteam wünscht dir und deiner Familie ein wunderschönes Fest."]}];
+  var ORDER=[14, 3, 21, 8, 17, 1, 24, 10, 5, 19, 12, 6, 23, 2, 16, 9, 20, 4, 13, 22, 7, 18, 11, 15];
+  var $=function(id){return document.getElementById(id)};
+  var grid=$('grid'), statusEl=$('status'), banner=$('banner'), toast=$('toast'), overlay=$('overlay'), sheet=$('sheet');
+  var KEY='adv-'+SLUG+'-'+YEAR, opened={}, lastBtn=null, toastTimer=null;
+  try{opened=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){opened={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}}
+  function preview(){return location.hash==='#eltern'}
+  function dayNum(){var d=new Date(),y=d.getFullYear();if(y>YEAR)return 99;if(y<YEAR)return 0;return d.getMonth()===11?d.getDate():0}
+  function unlocked(n){return preview()||n<=dayNum()}
+  var STAR='<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L14.9 8.6L21.5 9.4L16.6 14L17.9 20.6L12 17.3L6.1 20.6L7.4 14L2.5 9.4L9.1 8.6Z"/></svg>';
+  var HOUSE='<span class="house" aria-hidden="true"></span><span class="roofsnow" aria-hidden="true"></span>';
+  var btns={};
+  ORDER.forEach(function(n,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='door c'+(i%4);b.setAttribute('data-n',n);
+    b.addEventListener('click',function(){openDoor(n,b)});
+    grid.appendChild(b);btns[n]=b;
+  });
+  function update(){
+    var pv=preview(),dn=dayNum(),count=0;
+    for(var n=1;n<=24;n++){
+      var b=btns[n],isOpen=!!opened[n],ok=unlocked(n);
+      if(isOpen)count++;
+      b.classList.toggle('opened',isOpen);
+      b.classList.toggle('ready',ok&&!isOpen&&!pv);
+      b.innerHTML=HOUSE+(isOpen?STAR:'')+'<span class="num">'+n+'</span>';
+      b.setAttribute('aria-label','Türchen '+n+(isOpen?', schon geöffnet':ok?', kann geöffnet werden':', noch zu'));
+    }
+    banner.hidden=!pv;
+    if(pv)banner.textContent='Eltern-Vorschau: Alle Türchen lassen sich öffnen. Was du hier öffnest, wird nicht als geöffnet gespeichert.';
+    var msg;
+    if(dn===0){
+      var days=Math.ceil((new Date(YEAR,11,1)-new Date())/864e5);
+      msg=days<=1?'Morgen geht das erste Türchen auf.':'Noch '+days+' Tage, dann geht Türchen 1 auf.';
+    }else if(dn<=24){
+      msg='Heute ist Türchen '+dn+' dran. '+count+' von 24 sind schon offen.';
+    }else{
+      msg='Frohe Weihnachten! '+count+' von 24 Türchen hast du geöffnet.';
+    }
+    statusEl.textContent=pv?'Alle 24 Türchen sind in der Vorschau offen.':msg;
+  }
+  function showToast(m){
+    toast.textContent=m;toast.hidden=false;clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.hidden=true},2800);
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function openDoor(n,b){
+    if(!unlocked(n)){
+      showToast('Türchen '+n+' geht am '+n+'. Dezember auf.'+SUFFIX);
+      b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;
+    }
+    var d=DOORS[n-1];
+    sheet.textContent='';
+    var meta=el('div','meta');meta.appendChild(el('span','chip',d.t));meta.appendChild(el('span','dn','Türchen '+n));
+    sheet.appendChild(meta);
+    var h=el('h2',null,d.h);h.id='dlgTitle';sheet.appendChild(h);
+    (d.p||[]).forEach(function(t){sheet.appendChild(el('p',null,t))});
+    if(d.s){var ol=el('ol');d.s.forEach(function(t){ol.appendChild(el('li',null,t))});sheet.appendChild(ol)}
+    if(d.a){
+      var label=d.t==='Witz'?'Pointe zeigen':'Lösung zeigen';
+      var rb=el('button','btn reveal',label);rb.type='button';rb.setAttribute('aria-expanded','false');
+      var ans=el('div','answer');ans.hidden=true;
+      var sm=el('small',null,d.t==='Witz'?'Pointe':'Lösung');ans.appendChild(sm);ans.appendChild(document.createTextNode(d.a));
+      rb.addEventListener('click',function(){ans.hidden=false;rb.hidden=true;rb.setAttribute('aria-expanded','true')});
+      sheet.appendChild(rb);sheet.appendChild(ans);
+    }
+    (d.z||[]).forEach(function(t){sheet.appendChild(el('p','note',t))});
+    var cb=el('button','btn close','Türchen zumachen');cb.type='button';cb.addEventListener('click',closeSheet);
+    sheet.appendChild(cb);
+    overlay.hidden=false;document.documentElement.classList.add('lock');
+    lastBtn=b;sheet.scrollTop=0;sheet.focus();
+    if(!preview()){opened[n]=1;save()}
+    update();
+  }
+  function closeSheet(){
+    overlay.hidden=true;document.documentElement.classList.remove('lock');
+    if(lastBtn)lastBtn.focus();
+  }
+  overlay.addEventListener('click',function(e){if(e.target===overlay)closeSheet()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeSheet()});
+  window.addEventListener('hashchange',update);
+  update();
+})();
+
+/* Schneefall */
+(function(){
+  var c=document.getElementById('snow'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'), flakes=[], w=0, h=0, dpr=1;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2); w=window.innerWidth; h=window.innerHeight;
+    c.width=w*dpr; c.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(110,Math.round(w*h/11000));
+    flakes=[]; for(var i=0;i<count;i++) flakes.push(make(true));
+    if(still) draw();
+  }
+  function make(anywhere){
+    var r=1.2+Math.random()*2.6;
+    return {x:Math.random()*w, y:anywhere?Math.random()*h:-8, r:r, vy:0.3+r*0.25, sway:Math.random()*Math.PI*2, a:0.7+Math.random()*0.3};
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      ctx.globalAlpha=f.a;
+      ctx.beginPath(); ctx.arc(f.x,f.y+0.8,f.r+0.6,0,Math.PI*2); ctx.fillStyle='rgba(70,110,160,.28)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fillStyle='#ffffff'; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function tick(){
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i]; f.sway+=0.014; f.y+=f.vy; f.x+=Math.sin(f.sway)*0.4;
+      if(f.y>h+8){flakes[i]=make(false)}
+      if(f.x<-8)f.x=w+8; else if(f.x>w+8)f.x=-8;
+    }
+    draw(); requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  if(!still) requestAnimationFrame(tick);
+})();
+</script>
+
+
+</body></html>
